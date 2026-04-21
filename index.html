@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猫猫云南旅行 · 带上小草帽去大理丽江</title>
+    <meta name="description" content="一份以猫咪为主角的云南深度游路书 - 大理丽江经典环线、洱海骑行、玉龙雪山、古城民宿、鲜花季拍照机位及高海拔健康防护指南">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/components.css">
+    <link rel="stylesheet" href="./styles/animations.css">
+</head>
+<body>
+    <!-- ========== 开场动画（CSS 版，免 CORS） ========== -->
+    <div class="intro-loader" id="introLoader">
+        <!-- 圆形窗口：通过 SVG <image> 嵌入避免 CORS（SVG 中的 image 不读像素） -->
+        <div class="intro-circle-stage" id="introCircleStage">
+            <div class="intro-circle-outer">
+                <div class="intro-circle-glow"></div>
+                <div class="intro-circle-mask">
+                    <img class="intro-circle-img" id="introCircleImg"
+                         src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/742d5df8-ab01-4206-bbaa-b611c6e01449/d13069976df743b58d35c475eef9041d.png"
+                         alt="彩云之南" referrerpolicy="no-referrer">
+                    <div class="intro-circle-tint"></div>
+                </div>
+                <div class="intro-circle-ring"></div>
+            </div>
+            <!-- 飘落花瓣装饰（纯 CSS） -->
+            <div class="intro-particles" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="intro-overlay">
+            <h1 class="intro-title">彩 云 之 南</h1>
+            <p class="intro-sub">— A CAT'S JOURNEY —</p>
+        </div>
+        <div class="intro-progress">
+            <div class="intro-progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- ========== 光标猫爪 ========== -->
+    <div class="paw-cursor" id="pawCursor">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 4a2 2 0 110 4 2 2 0 010-4zm-6 4a2 2 0 110 4 2 2 0 010-4zm12 0a2 2 0 110 4 2 2 0 010-4zM8 14a2 2 0 110 4 2 2 0 010-4zm8 0a2 2 0 110 4 2 2 0 010-4zm-4 2a4 4 0 00-4 4 2 2 0 002 2h4a2 2 0 002-2 4 4 0 00-4-4z"/>
+        </svg>
+    </div>
+
+    <!-- ========== 背景漂浮猫爪 ========== -->
+    <div class="floating-paws" aria-hidden="true"></div>
+
+    <!-- ========== 滚动进度 ========== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ========== 导航栏 ========== -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#top" class="brand">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                        <path d="M12 4a2 2 0 110 4 2 2 0 010-4zm-6 4a2 2 0 110 4 2 2 0 010-4zm12 0a2 2 0 110 4 2 2 0 010-4zM8 14a2 2 0 110 4 2 2 0 010-4zm8 0a2 2 0 110 4 2 2 0 010-4zm-4 2a4 4 0 00-4 4 2 2 0 002 2h4a2 2 0 002-2 4 4 0 00-4-4z"/>
+                    </svg>
+                </span>
+                <div class="brand-text">
+                    <span class="brand-name">猫猫云游记</span>
+                    <span class="brand-sub">A Cat's Yunnan</span>
+                </div>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#overview" class="nav-link">概览</a>
+                <a href="#route" class="nav-link">路线</a>
+                <a href="#erhai" class="nav-link">洱海</a>
+                <a href="#snow" class="nav-link">雪山</a>
+                <a href="#stay" class="nav-link">民宿</a>
+                <a href="#bloom" class="nav-link">花季</a>
+                <a href="#story" class="nav-link">故事</a>
+                <a href="#health" class="nav-link">防护</a>
+                <a href="#traffic" class="nav-link">服务</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="btn-ghost" id="themeToggle" aria-label="主题">
+                    <i class="ri-sun-line"></i>
+                </button>
+                <button class="btn-primary" id="openBooking">
+                    <i class="ri-calendar-check-line"></i>
+                    <span>预约雪山</span>
+                </button>
+                <button class="btn-ghost mobile-only" id="menuToggle" aria-label="菜单">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ========== Hero ========== -->
+        <section class="hero">
+            <div class="hero-bg-layer">
+                <img class="hero-bg-img" src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/742d5df8-ab01-4206-bbaa-b611c6e01449/d13069976df743b58d35c475eef9041d.png" alt="">
+                <div class="hero-bg-gradient"></div>
+            </div>
+            <div class="hero-inner">
+                <div class="hero-left">
+                    <div class="hero-chip">
+                        <span class="pulse-dot"></span>
+                        <span>2026 · 五一限定 · 五天四夜 · 猫猫同行</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="title-line"><span>带上小草帽，</span></span>
+                        <span class="title-line"><span class="title-serif">去彩云之南</span></span>
+                        <span class="title-line"><span class="title-hand">流浪一次吧 🐾</span></span>
+                    </h1>
+                    <p class="hero-desc">
+                        一份以猫咪为主角的云南深度路书 —— 跟着柚柚、橘橘、毛毛的脚步，从大理古城到玉龙雪山。
+                        苍山雪、洱海月、白族院落、纳西小筑，每一只小猫都在等你来遇见。
+                    </p>
+
+                    <div class="hero-meta">
+                        <div class="meta-item">
+                            <span class="meta-num" data-target="5">0</span>
+                            <span class="meta-label">DAYS</span>
+                        </div>
+                        <span class="meta-divider"></span>
+                        <div class="meta-item">
+                            <span class="meta-num" data-target="480">0</span>
+                            <span class="meta-label">KILOMETERS</span>
+                        </div>
+                        <span class="meta-divider"></span>
+                        <div class="meta-item">
+                            <span class="meta-num" data-target="42">0</span>
+                            <span class="meta-label">PHOTO SPOTS</span>
+                        </div>
+                        <span class="meta-divider"></span>
+                        <div class="meta-item">
+                            <span class="meta-num" data-target="12">0</span>
+                            <span class="meta-label">CAT STAYS</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#route" class="btn-primary btn-lg">
+                            <i class="ri-footprint-line"></i>
+                            <span>开启猫猫之旅</span>
+                        </a>
+                        <a href="#story" class="btn-outline btn-lg">
+                            <i class="ri-book-open-line"></i>
+                            <span>阅读猫咪日记</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="hero-cat-card card-1">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/de583160-1829-4a63-9f02-47d2594411f2/601a7b61a34a47f6a82ef4356ef896e3.png" alt="洱海小白猫">
+                    </div>
+                    <div class="hero-cat-card card-2">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/c0bff545-dae9-4473-9b8b-b86d4e36df55/5f218fbc4ce24e01a39102079146a14f.png" alt="骑行三花猫">
+                    </div>
+                    <div class="hero-cat-card card-3">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/58a18f10-0250-4b80-8eb8-b4589ed98a8a/dbdc278594b84da5a03fc51a495a4a4e.png" alt="雪山灰猫">
+                    </div>
+                    <div class="hero-float-tag tag-a">
+                        <span class="emoji">🐱</span>
+                        <div>
+                            <strong>柚柚</strong>
+                            <div class="sub">DALI · 大理</div>
+                        </div>
+                    </div>
+                    <div class="hero-float-tag tag-b">
+                        <span class="emoji">🏔️</span>
+                        <div>
+                            <strong>4,506 m</strong>
+                            <div class="sub">玉龙雪山</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-scroll-hint">
+                <span>SCROLL</span>
+            </div>
+        </section>
+
+        <!-- ========== 概览 ========== -->
+        <section class="section" id="overview">
+            <div class="section-head">
+                <div class="section-tag">01 · OVERVIEW</div>
+                <h2 class="section-title">一眼看尽 <span class="hl">苍山洱海</span></h2>
+                <p class="section-desc">精选四个核心体验维度，用数据讲述一场猫咪视角的云南深度之旅。</p>
+            </div>
+            <div class="overview-grid" id="overviewGrid"></div>
+        </section>
+
+        <!-- ========== 路线规划 ========== -->
+        <section class="section section-paper" id="route">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div class="section-tag">02 · ITINERARY</div>
+                    <h2 class="section-title"><span class="hl">五日四夜</span> 经典环线</h2>
+                    <p class="section-desc">大理 → 喜洲 → 双廊 → 丽江 → 玉龙雪山，每一天都有一只猫咪在等你。</p>
+                </div>
+
+                <div class="route-container">
+                    <div class="route-map-wrap">
+                        <div class="route-map" id="routeMap"></div>
+                        <div class="route-legend">
+                            <span><span class="dot dot-accent"></span>出发地</span>
+                            <span><span class="dot dot-primary"></span>城市</span>
+                            <span><span class="dot dot-rose"></span>雪山</span>
+                        </div>
+                    </div>
+                    <div class="route-timeline" id="routeTimeline"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 洱海骑行 ========== -->
+        <section class="section" id="erhai">
+            <div class="section-head">
+                <div class="section-tag">03 · CYCLING</div>
+                <h2 class="section-title"><span class="hl">洱海环湖</span> 骑行路线</h2>
+                <p class="section-desc">128 公里环海公路，五月的风刚刚好。橘橘猫戴着小骑行帽，带你绕湖一圈。</p>
+            </div>
+            <div class="erhai-layout">
+                <div class="erhai-hero">
+                    <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/c0bff545-dae9-4473-9b8b-b86d4e36df55/5f218fbc4ce24e01a39102079146a14f.png" alt="洱海骑行猫">
+                    <div class="erhai-badge">
+                        <i class="ri-bike-line"></i>
+                        <div>
+                            <div class="badge-main">128 km</div>
+                            <div class="badge-sub">环湖全程</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="erhai-content">
+                    <div class="erhai-tabs" id="erhaiTabs"></div>
+                    <div class="erhai-panel" id="erhaiPanel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 玉龙雪山 ========== -->
+        <section class="section section-paper" id="snow">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div class="section-tag">04 · SNOW MOUNTAIN</div>
+                    <h2 class="section-title"><span class="hl">玉龙雪山</span> 登顶攻略</h2>
+                    <p class="section-desc">海拔 4680m 的云端秘境。毛毛猫戴上针织围巾，在冰川公园等着你。</p>
+                </div>
+                <div class="snow-grid">
+                    <div class="snow-feature">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/58a18f10-0250-4b80-8eb8-b4589ed98a8a/dbdc278594b84da5a03fc51a495a4a4e.png" alt="玉龙雪山猫">
+                        <div class="snow-feature-inner">
+                            <div class="altitude-badge">
+                                <span class="altitude-num">4,506</span>
+                                <span class="altitude-unit">米索道终点</span>
+                            </div>
+                            <h3>毛毛在冰川之上</h3>
+                            <p>玉龙雪山大索道直达冰川公园，是距离城市最近的低纬度冰川。建议 8:00 前抵达山门，与毛毛一起看第一缕阳光。</p>
+                            <div class="snow-meta">
+                                <span><i class="ri-sun-line"></i> -2℃ ~ 8℃</span>
+                                <span><i class="ri-windy-line"></i> 4-5 级风</span>
+                                <span><i class="ri-drop-line"></i> 湿度 40%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="snow-cards" id="snowCards"></div>
+                </div>
+
+                <div class="valley-showcase">
+                    <div class="valley-item reveal-scale" data-delay="1">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/53778c3d-0c6d-4e04-9907-5946afe5856c/1eb8a635fa944c8bb607b97660f8ea9a.png" alt="蓝月谷">
+                        <div class="valley-overlay">
+                            <div class="valley-sub">雪山脚下的琉璃</div>
+                            <div class="valley-name">蓝月谷</div>
+                        </div>
+                    </div>
+                    <div class="valley-item reveal-scale" data-delay="2">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/c0bff545-dae9-4473-9b8b-b86d4e36df55/5f218fbc4ce24e01a39102079146a14f.png" alt="甘海子">
+                        <div class="valley-overlay">
+                            <div class="valley-sub">高原牧场与野花</div>
+                            <div class="valley-name">甘海子</div>
+                        </div>
+                    </div>
+                    <div class="valley-item reveal-scale" data-delay="3">
+                        <img src="https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/989bea01-6479-4e21-8ab0-973d896d7d42/4fe3e31397b24f3398b8b4644b92232d.png" alt="云杉坪">
+                        <div class="valley-overlay">
+                            <div class="valley-sub">纳西风情与雪峰</div>
+                            <div class="valley-name">云杉坪</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 古城民宿 ========== -->
+        <section class="section" id="stay">
+            <div class="section-head">
+                <div class="section-tag">05 · STAY</div>
+                <h2 class="section-title"><span class="hl">古城民宿</span> 与猫同眠</h2>
+                <p class="section-desc">12 家主理人亲选民宿，每一家都住着不同脾气的小猫。</p>
+            </div>
+            <div class="stay-filter" id="stayFilter"></div>
+            <div class="stay-grid" id="stayGrid"></div>
+        </section>
+
+        <!-- ========== 鲜花季 ========== -->
+        <section class="section section-paper" id="bloom">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div class="section-tag">06 · BLOOMING</div>
+                    <h2 class="section-title"><span class="hl">鲜花季</span> 拍照机位图鉴</h2>
+                    <p class="section-desc">五月是云南的花季。油菜花、蓝花楹、芍药、玫瑰 —— 把花戴在猫咪头上，它就成了诗。</p>
+                </div>
+                <div class="bloom-masonry" id="bloomMasonry"></div>
+            </div>
+        </section>
+
+        <!-- ========== 猫咪日记 ========== -->
+        <section class="section" id="story">
+            <div class="section-head">
+                <div class="section-tag">07 · CAT'S DIARY</div>
+                <h2 class="section-title">三位 <span class="hl">猫咪</span> 的云南日记</h2>
+                <p class="section-desc">柚柚、毛毛、橘橘，三只小猫在云南的一周。她们的视角里，世界柔软得像一团毛线球。</p>
+            </div>
+            <div id="storiesGrid"></div>
+
+            <!-- 互动小游戏 -->
+            <div id="treasureGame" class="treasure-game reveal"></div>
+        </section>
+
+        <!-- ========== 健康防护 ========== -->
+        <section class="section section-paper" id="health">
+            <div class="section-inner">
+                <div class="section-head">
+                    <div class="section-tag">08 · HEALTH</div>
+                    <h2 class="section-title"><span class="hl">高海拔</span> 健康防护指南</h2>
+                    <p class="section-desc">玉龙雪山 4680m、香格里拉 3300m，做好准备才能玩得尽兴、玩得安心。</p>
+                </div>
+                <div class="health-layout">
+                    <div class="health-left">
+                        <div class="altitude-curve" id="altitudeCurve"></div>
+                        <div class="health-tips" id="healthTips"></div>
+                    </div>
+                    <div class="health-right">
+                        <div class="symptom-checker">
+                            <h3><i class="ri-heart-pulse-line"></i> 高反自测</h3>
+                            <p class="sym-desc">勾选你目前出现的症状，猫咪医生会评估你的高原反应等级～</p>
+                            <div class="symptom-list" id="symptomList"></div>
+                            <div class="symptom-result" id="symptomResult">
+                                <div class="result-level">EVALUATION</div>
+                                <div class="result-text">😺 尚未出现症状</div>
+                                <div class="result-bar">
+                                    <div class="result-fill" id="resultFill"></div>
+                                </div>
+                                <div class="result-advice" id="resultAdvice">保持充足休息、多饮温水、避免剧烈运动。</div>
+                            </div>
+                        </div>
+
+                        <div class="kit-card">
+                            <h3><i class="ri-medicine-bottle-line"></i> 必备行李清单</h3>
+                            <div class="kit-list" id="kitList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 实时路况 & 预约 ========== -->
+        <section class="section" id="traffic">
+            <div class="section-head">
+                <div class="section-tag">09 · LIVE SERVICE</div>
+                <h2 class="section-title"><span class="hl">实时路况</span> &amp; 景点预约</h2>
+                <p class="section-desc">出发前查看路况，一键预约心仪景点，让旅途顺顺利利。</p>
+            </div>
+
+            <div class="live-layout">
+                <div class="traffic-panel">
+                    <div class="panel-head">
+                        <h3><i class="ri-traffic-light-line"></i> 实时路况</h3>
+                        <div class="live-indicator">
+                            <span class="pulse-dot"></span>
+                            <span>实时更新</span>
+                            <span id="updateTime"></span>
+                        </div>
+                    </div>
+                    <div class="traffic-search">
+                        <div class="search-input">
+                            <i class="ri-search-line"></i>
+                            <input type="text" placeholder="起点" id="trafficFrom" value="大理古城">
+                        </div>
+                        <i class="ri-arrow-right-line arrow-divider"></i>
+                        <div class="search-input">
+                            <i class="ri-map-pin-2-line"></i>
+                            <input type="text" placeholder="终点" id="trafficTo" value="丽江古城">
+                        </div>
+                        <button class="btn-primary" id="queryTraffic"><i class="ri-radar-line"></i>查询</button>
+                    </div>
+                    <div class="traffic-result" id="trafficResult"></div>
+                    <div class="highway-status" id="highwayStatus"></div>
+                </div>
+
+                <div class="booking-panel">
+                    <div class="panel-head">
+                        <h3><i class="ri-calendar-check-line"></i> 景点预约</h3>
+                        <span class="tag-hot">五一热门</span>
+                    </div>
+                    <div class="booking-list" id="bookingList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CTA ========== -->
+        <section class="cta-section">
+            <div class="cta-card">
+                <div class="cta-bg"></div>
+                <div class="cta-content">
+                    <div class="cta-chip">
+                        <i class="ri-gift-2-line"></i>
+                        <span>五一限定福利 · 猫咪路书礼包</span>
+                    </div>
+                    <h2>把猫猫日记带回家</h2>
+                    <p>完整 PDF 路书包含：详细地图、猫咪插画明信片、民宿联系方式、急救包清单。</p>
+                    <form class="cta-form" id="subscribeForm">
+                        <input type="email" placeholder="输入邮箱，接收完整路书 PDF" required>
+                        <button type="submit" class="btn-primary btn-lg">
+                            <i class="ri-send-plane-fill"></i>
+                            <span>立即订阅</span>
+                        </button>
+                    </form>
+                    <div class="cta-trust">
+                        <div class="avatars">
+                            <span class="avatar" style="background:linear-gradient(135deg,#d8a79a,#e8c7b8)"></span>
+                            <span class="avatar" style="background:linear-gradient(135deg,#a9b89a,#c8d0b8)"></span>
+                            <span class="avatar" style="background:linear-gradient(135deg,#d4b88a,#e8c7b8)"></span>
+                            <span class="avatar" style="background:linear-gradient(135deg,#b8a0b4,#c4b5d1)"></span>
+                        </div>
+                        <span>已有 <strong>23,840</strong> 位旅人（和他们的猫）订阅</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== Footer ========== -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="brand">
+                    <span class="brand-mark">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                            <path d="M12 4a2 2 0 110 4 2 2 0 010-4zm-6 4a2 2 0 110 4 2 2 0 010-4zm12 0a2 2 0 110 4 2 2 0 010-4zM8 14a2 2 0 110 4 2 2 0 010-4zm8 0a2 2 0 110 4 2 2 0 010-4zm-4 2a4 4 0 00-4 4 2 2 0 002 2h4a2 2 0 002-2 4 4 0 00-4-4z"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">猫猫云游记</span>
+                </div>
+                <p>一份以猫咪为主角的真诚旅行路书 · 为所有热爱生活的大人与小猫。</p>
+            </div>
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>路线</h4>
+                    <a href="#route">5日环线</a>
+                    <a href="#erhai">洱海骑行</a>
+                    <a href="#snow">玉龙雪山</a>
+                    <a href="#bloom">鲜花季</a>
+                </div>
+                <div class="footer-col">
+                    <h4>服务</h4>
+                    <a href="#traffic">实时路况</a>
+                    <a href="#traffic">景点预约</a>
+                    <a href="#health">健康防护</a>
+                    <a href="#stay">民宿预订</a>
+                </div>
+                <div class="footer-col">
+                    <h4>关于</h4>
+                    <a href="#story">猫咪故事</a>
+                    <a href="#">团队介绍</a>
+                    <a href="#">合作方式</a>
+                    <a href="#">意见反馈</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 猫猫云游记 · Made with 🐾 in Yunnan</p>
+            <p>由 <a href="https://with.woa.com/" style="color: #8A2BE2;" target="_blank">With</a> 通过自然语言生成</p>
+        </div>
+    </footer>
+
+    <!-- ========== 预约模态 ========== -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-mask"></div>
+        <div class="modal-card">
+            <button class="modal-close" id="modalClose"><i class="ri-close-line"></i></button>
+            <div class="modal-head">
+                <h3 id="modalTitle">景点预约</h3>
+                <p id="modalDesc">填写信息，系统将为你锁定预约名额</p>
+            </div>
+            <form class="modal-form" id="bookingForm">
+                <div class="form-row">
+                    <label>景点 / 民宿</label>
+                    <input type="text" id="mSpot" readonly>
+                </div>
+                <div class="form-row">
+                    <label>姓名</label>
+                    <input type="text" required placeholder="请输入姓名">
+                </div>
+                <div class="form-row">
+                    <label>身份证号</label>
+                    <input type="text" required placeholder="用于景点实名预约">
+                </div>
+                <div class="form-row">
+                    <label>预约日期</label>
+                    <input type="date" required id="mDate">
+                </div>
+                <div class="form-row">
+                    <label>人数（含猫咪 😸）</label>
+                    <select>
+                        <option>1 人</option>
+                        <option>2 人</option>
+                        <option>3 人</option>
+                        <option>4 人及以上</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-lg btn-block">
+                    <i class="ri-shield-check-line"></i>
+                    <span>确认预约</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
